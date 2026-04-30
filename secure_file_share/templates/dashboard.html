@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Hello {{ username }}</h3>
+<form id="uploadForm" enctype="multipart/form-data" method="post" action="{{ url_for('upload') }}">
+  <input type="file" id="file" name="file" required><br>
+  <input type="hidden" id="encrypted_key" name="encrypted_key">
+  <button type="button" onclick="encryptAndUpload()">Encrypt & Upload</button>
+</form>
+
+<h4>Your Files</h4>
+<ul>
+  {% for file in files %}
+    <li>{{ file.filename }} - <a href="{{ url_for('download', filename=file.filename) }}">Download</a></li>
+  {% endfor %}
+</ul>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
